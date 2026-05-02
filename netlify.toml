@@ -1,0 +1,18 @@
+[build]
+  command = "pnpm install && pnpm build"
+  functions = "dist"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.13.0"
+  NODE_ENV = "production"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
